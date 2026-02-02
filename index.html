@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Création de sites web vitrines professionnels pour entreprises. Livraison rapide, coût maîtrisé, contenu inclus.">
+    <title>SiteWebPro | Site Web Vitrine Professionnel pour Votre Entreprise</title>
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #10b981;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gray-color: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --container-width: 1200px;
+            --header-height: 72px;
+        }
+
+        /* ===== RÉINITIALISATION ET BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ===== TYPOGRAPHIE ===== */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+        }
+
+        /* ===== CONTENEURS ET LAYOUT ===== */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background-color: var(--light-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            display: block;
+            margin: 0 auto 30px;
+        }
+
+        .section-title p {
+            font-size: 1.25rem;
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ET NAVIGATION ===== */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--dark-color);
+        }
+
+        .logo-icon {
+            margin-right: 8px;
+            font-weight: 900;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, 
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .lang-switcher {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-right: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .lang-switcher:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-color);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            border-color: #25D366;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .whatsapp-icon {
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8fafc"/><path d="M0,50 L100,50 L100,100 L0,100 Z" fill="%232563eb" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding-top: 150px;
+            padding-bottom: 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--gray-color);
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* ===== PROBLÈME & SOLUTION ===== */
+        .problem-grid, .solution-grid, .services-grid, .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .card h3 {
+            margin-top: 15px;
+        }
+
+        /* ===== SERVICES ===== */
+        .service-item {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .service-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-item h3 {
+            display: flex;
+            align-items: center;
+        }
+
+        .service-item h3:before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .service-highlight {
+            background-color: rgba(37, 99, 235, 0.08);
+            border-left-color: var(--primary-color);
+        }
+
+        /* ===== MÉTHODE ===== */
+        .method-steps {
+            display: flex;
+            flex-direction: column;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 35px;
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .step-content h3 {
+            margin-bottom: 8px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== TARIFS ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.07);
+        }
+
+        .pricing-header {
+            padding: 30px 20px;
+            background-color: var(--light-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-card.featured .pricing-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .pricing-card.featured .price {
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+
+        .price span {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--gray-color);
+        }
+
+        .pricing-features {
+            padding: 30px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .pricing-features li:before {
+            content: '✓';
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-footer {
+            padding: 0 30px 30px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .contact-info h3 {
+            margin-top: 25px;
+        }
+
+        .contact-info p {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            min-width: 25px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding-top: 70px;
+            padding-bottom: 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 5px 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* ===== WHATSAPP FLOATING BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background-color: rgba(37, 99, 235, 0.08);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .guarantee-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 15px 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            h2 {
+                font-size: 2.25rem;
+            }
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 64px;
+            }
+            
+            .hamburger {
+                display: block;
+                margin-left: 20px;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: var(--header-height);
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - var(--header-height));
+                background: white;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .header-buttons {
+                display: none;
+            }
+            
+            .hero {
+                padding-top: 130px;
+                padding-bottom: 70px;
+            }
+            
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 350px;
+                margin-bottom: 15px;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-5px);
+            }
+            
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero p {
+                font-size: 1.15rem;
+            }
+            .section {
+                padding: 45px 0;
+            }
+            .card, .service-item, .pricing-card {
+                padding: 25px;
+            }
+            .step {
+                padding-left: 50px;
+            }
+            .step-number {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+    <a href="https://wa.me/33612345678?text=Bonjour, je souhaite un diagnostic gratuit pour mon site web" class="whatsapp-float" target="_blank">
+        <span>💬</span>
+    </a>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">SW</span>Site<span>WebPro</span>
+            </a>
+            
+            <button class="hamburger" id="hamburger">☰</button>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#services" class="active">Services</a></li>
+                    <li><a href="#method">Méthode</a></li>
+                    <li><a href="#pricing">Tarifs</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-buttons">
+                <button class="lang-switcher">FR</button>
+                <a href="#contact" class="btn">Diagnostic Gratuit</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="container">
+            <h1>Un site web professionnel pour votre entreprise. Simple. Rapide. Efficace.</h1>
+            <p>Nous aidons les entreprises à obtenir une présence en ligne crédible en quelques jours, sans complexité technique.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-whatsapp">
+                    <span class="whatsapp-icon">📱</span> Demander un diagnostic gratuit
+                </a>
+                <a href="#method" class="btn btn-secondary">Découvrir notre méthode</a>
+            </div>
+            <div class="guarantee-badge">✅ Livraison en 5 jours ouvrés - Contenu inclus - Sans engagement</div>
+        </div>
+    </section>
+
+    <!-- ===== PROBLÈME SECTION ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Le problème</h2>
+                <p>Les entreprises sans site web professionnel perdent des clients chaque jour</p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Absence de crédibilité</h3>
+                    <p>78% des clients potentiels remettent en question la légitimité d'une entreprise sans site web professionnel.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔍</div>
+                    <h3>Clients invisibles</h3>
+                    <p>Vos clients vous cherchent en ligne et ne vous trouvent pas. Ils choisissent vos concurrents immédiatement.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Dépendance aux réseaux sociaux</h3>
+                    <p>Les réseaux sociaux ne remplacent pas un site web professionnel. Vous n'êtes pas propriétaire de votre vitrine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOLUTION SECTION ===== -->
+    <section class="section section-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre solution</h2>
+                <p>Des sites web professionnels conçus pour convertir vos visiteurs en clients</p>
+            </div>
+            
+            <div class="solution-grid">
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3>Design professionnel</h3>
+                    <p>Un site web moderne et épuré qui inspire confiance et reflète la qualité de vos services.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✍️</div>
+                    <h3>Contenu rédigé pour vous</h3>
+                    <p>Nous créons le contenu textuel de votre site avec l'aide de l'IA, adapté à votre métier et à votre clientèle.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>100% mobile</h3>
+                    <p>Votre site s'affiche parfaitement sur tous les appareils. Plus de 60% des recherches se font sur mobile.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Livraison rapide</h3>
+                    <p>Votre site est prêt en 5 jours ouvrés maximum. Pas d'attente interminable, passage à l'action immédiat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos services</h2>
+                <p>Tout ce dont vous avez besoin pour une présence en ligne professionnelle</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-item service-highlight">
+                    <h3>Création de site vitrine (1 à 5 pages)</h3>
+                    <p>Structure optimisée pour votre métier avec page d'accueil, présentation, services, témoignages et contact. Design professionnel standardisé pour un coût maîtrisé.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3>Rédaction de contenu assistée par IA</h3>
+                    <p>Nous rédigeons le contenu textuel de votre site en collaboration avec vous. Textes clairs, percutants et optimisés pour vos clients.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3>Formulaire de contact et WhatsApp</h3>
+                    <p>Intégration d'un formulaire de contact fonctionnel et d'un bouton WhatsApp cliquable pour maximiser les conversions.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3>Mise en ligne et configuration</h3>
+                    <p>Nous nous occupons de tout : achat du nom de domaine (option), hébergement sécurisé, configuration technique et mise en ligne.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-40">
+                <a href="#pricing" class="btn">Voir nos formules et tarifs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MÉTHODE SECTION ===== -->
+    <section class="section section-light" id="method">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre méthode</h2>
+                <p>Un processus simple et éprouvé en 4 étapes</p>
+            </div>
+            
+            <div class="method-grid">
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <h3>Diagnostic gratuit</h3>
+                    <p>Entretien téléphonique de 20 minutes pour comprendre votre activité, vos besoins et vos objectifs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Collecte d'informations</h3>
+                    <p>Formulaire simple à remplir avec vos coordonnées, logo, photos et éléments clés à inclure sur le site.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Conception et validation</h3>
+                    <p>Nous créons votre site et vous le présentons pour validation. Modifications incluses jusqu'à satisfaction.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Mise en ligne et formation</h3>
+                    <p>Votre site est mis en ligne. Nous vous formons en 15 minutes pour gérer les mises à jour simples.</p>
+                </div>
+            </div>
+            
+            <div class="method-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Diagnostic gratuit de votre activité</h3>
+                        <p>Nous analysons votre métier, votre clientèle cible et vos objectifs pour proposer la structure de site la plus adaptée.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Collecte des informations via formulaire</h3>
+                        <p>Vous remplissez un formulaire simple avec vos informations essentielles. Pas de complexité technique, nous nous occupons de tout.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Conception et validation</h3>
+                        <p>Nous créons votre site et vous le présentons pour validation. Vous avez un droit de regard total avant la mise en ligne.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Mise en ligne et accompagnement</h3>
+                        <p>Votre site est mis en ligne. Nous vous accompagnons pour la prise en main et restons disponibles pour toute question.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TARIFS SECTION ===== -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos tarifs</h2>
+                <p>Des formules claires, sans surprise, adaptées à chaque besoin</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Offre Essentielle</h3>
+                        <div class="price">490€<span> TTC</span></div>
+                        <p>Site vitrine simple et efficace</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>Site de 3 pages</li>
+                            <li>Design professionnel</li>
+                            <li>Contenu rédigé (jusqu'à 500 mots)</li>
+                            <li>Formulaire de contact</li>
+                            <li>Compatible mobile</li>
+                            <li>Mise en ligne incluse</li>
+                            <li>Livraison en 5 jours</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#contact" class="btn btn-secondary">Choisir cette offre</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <h3>Offre Standard</h3>
+                        <div class="price">790€<span> TTC</span></div>
+                        <p>Le plus populaire pour les PME</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>Site de 5 pages</li>
+                            <li>Design professionnel personnalisé</li>
+                            <li>Contenu rédigé complet (jusqu'à 1000 mots)</li>
+                            <li>Formulaire de contact + Bouton WhatsApp</li>
+                            <li>Référencement local de base</li>
+                            <li>Compatible mobile et tablette</li>
+                            <li>Formation à l'administration</li>
+                            <li>Livraison en 5 jours</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#contact" class="btn">Choisir cette offre</a>
+                    </div>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Offre Premium</h3>
+                        <div class="price">1290€<span> TTC</span></div>
+                        <p>Pour une présence renforcée</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li>Site de 8 pages</li>
+                            <li>Design sur mesure</li>
+                            <li>Contenu rédigé premium (jusqu'à 1500 mots)</li>
+                            <li>Formulaire de contact + WhatsApp + RDV en ligne</li>
+                            <li>Optimisation SEO avancée</li>
+                            <li>Statistiques de visiteurs</li>
+                            <li>12 mois de maintenance incluse</li>
+                            <li>Mises à jour mensuelles</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="#contact" class="btn btn-secondary">Choisir cette offre</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-40">
+                <p class="highlight">⚠️ Un devis personnalisé et sans engagement vous sera proposé après diagnostic gratuit</p>
+                <a href="#contact" class="btn btn-whatsapp mt-20">
+                    <span class="whatsapp-icon">📱</span> Demander mon diagnostic gratuit
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== À PROPOS SECTION ===== -->
+    <section class="section section-light" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>À propos</h2>
+                <p>Notre mission : rendre la présence en ligne accessible à toutes les entreprises</p>
+            </div>
+            
+            <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                <p>Nous sommes une équipe de spécialistes du web qui a constaté un problème récurrent : de nombreuses entreprises performantes n'ont pas de site web professionnel, ou en ont un obsolète qui nuit à leur image.</p>
+                
+                <p>Notre approche est pragmatique et orientée résultats. Nous avons standardisé notre processus de création pour offrir des sites web de qualité à un coût maîtrisé et avec un délai de livraison rapide.</p>
+                
+                <p>Nous ne sommes pas une agence de communication traditionnelle. Nous sommes des experts en solutions digitales simples et efficaces pour les entreprises qui veulent se concentrer sur leur métier, pas sur la technique.</p>
+                
+                <div class="guarantee-badge" style="margin: 30px auto; background: linear-gradient(135deg, #1e40af, #0c4a6e);">
+                    ✅ 100% sans risque - Paiement après validation du site
+                </div>
+                
+                <p>Notre priorité est votre satisfaction et la performance de votre nouveau site web. Nous restons disponibles après la livraison pour vous accompagner dans vos premiers pas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact</h2>
+                <p>Prêt à obtenir votre site web professionnel ? Contactez-nous pour un diagnostic gratuit</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Pourquoi un diagnostic gratuit ?</h3>
+                    <p>Chaque entreprise est unique. Le diagnostic nous permet de :</p>
+                    <p>✅ Comprendre votre activité et vos besoins spécifiques</p>
+                    <p>✅ Vous proposer la solution la plus adaptée à votre budget</p>
+                    <p>✅ Établir un devis personnalisé et sans engagement</p>
+                    
+                    <h3>Temps de réponse</h3>
+                    <p>Nous répondons à toutes les demandes sous <span class="highlight">2 heures ouvrées</span> en moyenne.</p>
+                    
+                    <h3>Coordonnées</h3>
+                    <p><strong>📧</strong> contact@sitewebpro.fr</p>
+                    <p><strong>📱</strong> +33 6 12 34 56 78 (WhatsApp)</p>
+                    <p><strong>🏢</strong> Paris, Lyon, Marseille et partout en France</p>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="diagnostic-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre nom *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Nom de votre entreprise *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre activité *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Téléphone / WhatsApp *" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">Besoin principal *</option>
+                                <option value="nouveau">Créer un nouveau site web</option>
+                                <option value="refaire">Refondre un site existant</option>
+                                <option value="ameliorer">Améliorer un site actuel</option>
+                                <option value="autre">Autre besoin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Informations complémentaires"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-whatsapp">
+                            <span class="whatsapp-icon">📱</span> Demander mon diagnostic gratuit
+                        </button>
+                        <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--gray-color);">
+                            ✅ Réponse sous 2h ouvrées • Aucun engagement • 100% confidentiel
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Site<span style="color: var(--secondary-color);">WebPro</span></h3>
+                    <p>Nous créons des sites web professionnels pour les entreprises qui n'en ont pas, avec livraison rapide, coût maîtrisé et prise en charge complète du contenu.</p>
+                    <p>✅ Simple • Rapide • Efficace</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Liens utiles</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Nos services</a></li>
+                        <li><a href="#method">Notre méthode</a></li>
+                        <li><a href="#pricing">Nos tarifs</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Nos engagements</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Livraison en 5 jours ouvrés</a></li>
+                        <li><a href="#">Contenu rédigé inclus</a></li>
+                        <li><a href="#">Sans engagement</a></li>
+                        <li><a href="#">Paiement après validation</a></li>
+                        <li><a href="#">Support réactif</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p>📧 contact@sitewebpro.fr</p>
+                    <p>📱 +33 6 12 34 56 78 (WhatsApp)</p>
+                    <p>🏢 Paris, Lyon, Marseille</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" class="btn" style="background-color: white; color: var(--primary-color); padding: 8px 15px; font-size: 0.95rem;">
+                            Demander un diagnostic gratuit
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 SiteWebPro. Tous droits réservés. | Création de sites web vitrines pour entreprises | Mentions légales | Politique de confidentialité</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.textContent = '☰';
+            });
+        });
+        
+        // ===== FORM SUBMISSION =====
+        const diagnosticForm = document.getElementById('diagnostic-form');
+        if(diagnosticForm) {
+            diagnosticForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Merci ! Votre demande de diagnostic a bien été envoyée. Nous vous contacterons sous 2 heures ouvrées par WhatsApp ou email.');
+                diagnosticForm.reset();
+                
+                // In a real implementation, you would send the form data to a server here
+                console.log('Form submitted - in production, send data to server');
+            });
+        }
+        
+        // ===== SMOOTH SCROLLING FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ===== ACTIVE NAV LINK ON SCROLL =====
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav ul li a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if(pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
